@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Bookings collection
+    match /bookings/{bookingId} {
+      // Anyone can create a booking (for new reservations)
+      allow create: if request.resource.data.status == 'LOCKED_PENDING';
+      
+      // Anyone can read their own booking by ID
+      allow read: if true;
+      
+      // Only server-side (admin) can update bookings
+      // Client updates are handled through Cloud Functions
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // Transactions collection - Admin only
+    // This stores SMS payment verifications
+    match /transactions/{refNumber} {
+      allow read: if false;
+      allow write: if false;
+      // All operations handled by Cloud Functions with admin SDK
+    }
+    
+    // Payment intents - Admin only
+    match /paymentIntents/{intentId} {
+      allow read: if false;
+      allow write: if false;
+    }
+    
+    // Default deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

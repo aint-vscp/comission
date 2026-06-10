@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* ==============================
+   THEME: Master Buffalo Brand
+   ============================== */
+@theme inline {
+  /* Brand Colors */
+  --color-brand-red: #C41E24;
+  --color-brand-red-dark: #9B1419;
+  --color-brand-red-light: #E8383F;
+  --color-brand-black: #1A1A1A;
+  --color-brand-white: #FFFFFF;
+  --color-brand-cream: #FFF8F0;
+  --color-brand-gray: #F5F5F5;
+  --color-brand-gray-dark: #333333;
+  --color-brand-gray-medium: #666666;
+
+  /* Semantic Colors */
+  --color-background: #ffffff;
+  --color-foreground: #1A1A1A;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+
+  /* Custom breakpoint */
+  --breakpoint-xs: 480px;
+}
+
+/* ==============================
+   KEYFRAME ANIMATIONS
+   ============================== */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 30, 36, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(196, 30, 36, 0); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==============================
+   BASE STYLES
+   ============================== */
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==============================
+   UTILITY CLASSES
+   ============================== */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee animation utilities */
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 20s) linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse var(--marquee-duration, 20s) linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+/* ==============================
+   REDUCED MOTION
+   ============================== */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-float,
+  .animate-pulse-red {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==============================
+   SWIPER CUSTOM STYLES
+   ============================== */
+.swiper-pagination-bullet {
+  background: #666 !important;
+  opacity: 0.5 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #C41E24 !important;
+  opacity: 1 !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #C41E24 !important;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 1.25rem !important;
+}

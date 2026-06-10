@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-emerald: #0a3d2e;
+  --color-gold: #d4af37;
+  --color-cream: #f9f7f2;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-emerald);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #083526;
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-emerald);
+}
+
+/* Focus outline */
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Custom date picker styles */
+.rdp-custom {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: var(--color-emerald);
+  --rdp-background-color: var(--color-cream);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base body styles */
+body {
+  background-color: var(--color-cream);
+  color: var(--color-emerald);
+}
+
+/* Animation classes */
+@layer utilities {
+  .animate-in {
+    animation: animateIn 0.5s ease-out forwards;
+  }
+  
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Toast customization */
+.react-hot-toast {
+  font-family: var(--font-inter);
+}
